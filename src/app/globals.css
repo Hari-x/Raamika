@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #252525;
+  --brand-grey-900: #291c17;
+  --brand-grey-800: #4b362e;
+  --brand-grey-700: #6c4f44;
+  --brand-grey-600: #8b6659;
+  --brand-grey-50: #f6efee;
+  --grey-900: #252525;
+  --grey-800: #464646;
+  --grey-600: #797979;
+  --grey-500: #a2a2a2;
+  --grey-400: #c0c0c0;
+  --grey-300: #e4e4e4;
+  --grey-200: #f2f2f2;
+  --grey-100: #f8f8f8;
+  --grey-50: #fefefe;
+  --gold-accent: #ffcf76;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  --font-urbanist: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  --font-gayathri: var(--font-display), Georgia, serif;
+  --font-bodoni: var(--font-bodoni), var(--font-display), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes rmikaSilkWave {
+  0% {
+    transform: translate3d(-6%, -2%, 0) rotate(-3deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) rotate(2deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-6%, -2%, 0) rotate(-3deg) scale(1.04);
+  }
+}
+
+@keyframes rmikaGoldLine {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes rmikaLogoReveal {
+  0% {
+    clip-path: inset(0 50% 0 50%);
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0%);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rmikaLotusDraw {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes rmikaFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rmika-silk-wave {
+  animation: rmikaSilkWave 14s ease-in-out infinite;
+}
+
+.rmika-gold-line {
+  transform-origin: center;
+  animation: rmikaGoldLine 550ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.rmika-logo-reveal {
+  animation: rmikaLogoReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+}
+
+.rmika-lotus-path {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: rmikaLotusDraw 750ms cubic-bezier(0.22, 1, 0.36, 1) 920ms both;
+}
+
+.rmika-tagline-reveal {
+  animation: rmikaFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rmika-silk-wave,
+  .rmika-gold-line,
+  .rmika-logo-reveal,
+  .rmika-lotus-path,
+  .rmika-tagline-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Overlap Page Transition (View Transition API)
+   ========================================================================== */
+
+html[data-overlap-transition] {
+  height: 100%;
+  overflow: hidden;
+}
+
+html[data-overlap-transition] body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  background: #fff;
+}
+
+[data-overlap-page] {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: #fff;
+  box-sizing: border-box;
+}

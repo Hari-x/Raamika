@@ -1,0 +1,23 @@
+{
+    "id":  "RMK-913242",
+    "createdAt":  "2026-11-29T15:08:33.242Z",
+    "status":  "Pending",
+    "customer":  {
+                     "fullName":  "sdasd",
+                     "whatsapp":  "1122334455",
+                     "address":  "asdas",
+                     "city":  "asdas",
+                     "state":  "asdasda",
+                     "pincode":  "686584",
+                     "notes":  "asdas"
+                 },
+    "items":  [
+                  {
+                      "productId":  "saree-03",
+                      "name":  "Arundhati Brocade Saree",
+                      "price":  18500,
+                      "quantity":  1
+                  }
+              ],
+    "subtotal":  18500
+}
